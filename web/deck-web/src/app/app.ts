@@ -19,4 +19,16 @@ export class App {
       error: () => this.status.set('error'),
     });
   }
+  mute(){
+	this.volume.mute().subscribe({
+		next: () => this.status.set('ok'),
+		error: () => this.status.set('error'),
+	})
+  }
+  down(){
+	this.volume.down().subscribe({
+		next: () => this.status.set('ok'),
+		error: () => this.status.set('error'),
+	})
+  }
 }

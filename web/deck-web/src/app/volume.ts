@@ -11,4 +11,12 @@ export class Volume {
 		const url = `${this.apiUrl}/api/volume/up`;
 		return this.http.post<void>(url,null);
 	}
+	mute(){
+		const url =`${this.apiUrl}/api/volume/mute`;
+		return this.http.post<void>(url,null);
+	}
+	down(){
+		const url = `${this.apiUrl}/api/volume/down`;
+		return this.http.post<void>(url,null)
+	}
 }
