@@ -4,12 +4,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls("http://0.0.0.0:5050");
 
 var app = builder.Build();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.MapGet("/api/ping", () => new { machine = Environment.MachineName, time = DateTime.Now });
 app.MapPost("/api/volume/up", () =>
 {
 	Keys.Press(Keys.VK_VOLUME_UP);
-	return "volume up!!!!";
+	return Results.NoContent();
 });
 app.MapPost("/api/volume/down", () =>
 {
