@@ -3,7 +3,7 @@ import { MatButton } from '@angular/material/button';
 import { Volume } from './volume';
 
 @Component({
-  imports: [MatButton],
+  imports: [],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

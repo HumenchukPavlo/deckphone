@@ -1,5 +1,5 @@
-<button matButton="filled" (click)="down()">Volume -</button>
-<button matButton="filled" (click)="mute()">Mute</button>
-<button matButton="filled" (click)="up()">Volume +</button>
-
-{{ status() }}
+<div class="deck">
+	<button (click)="down()"><i class="ti ti-volume-2"></i></button>
+	<button (click)="mute()"><i class="ti ti-volume-3"></i></button>
+	<button (click)="up()"><i class="ti ti-volume"></i></button>
+</div>
