@@ -1,0 +1,50 @@
+button {
+	container-type: size;
+		background: var(--tile);
+	color: var(--ink);
+	border: 0;
+	border-radius: var(--radius);
+	outline: none;
+	-webkit-tap-highlight-color: transparent;
+	user-select: none;
+	appearance: none;
+	}
+	
+	button .ti {
+		font-size: 35cqmin;
+}
+
+button:active {
+	background: var(--accent);
+}
+
+.deck {
+	display: grid;
+	grid-template-rows: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--gap);
+	padding: var(--gap);
+	height: 100dvh;
+}
+
+.tile {
+	background: var(--tile);
+	color: var(--ink);
+	border: 0;
+	border-radius: var(--radius);
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.tile.pressed {
+	background: var(--accent);
+	color: #fff;
+}
+
+.tile.on {
+	color: var(--accent);
+}
+
+.tile.wide {
+	grid-column: span 2;
+}

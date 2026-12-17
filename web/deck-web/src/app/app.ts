@@ -1,33 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
-import { Volume } from './volume';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('deck-web');
-  private readonly volume = inject(Volume);
-  status = signal('');
-
-  up() {
-    this.volume.up().subscribe({
-      next: () => this.status.set('ok'),
-      error: () => this.status.set('error'),
-    });
-  }
-  mute(){
-	this.volume.mute().subscribe({
-		next: () => this.status.set('ok'),
-		error: () => this.status.set('error'),
-	})
-  }
-  down(){
-	this.volume.down().subscribe({
-		next: () => this.status.set('ok'),
-		error: () => this.status.set('error'),
-	})
-  }
+  
 }
