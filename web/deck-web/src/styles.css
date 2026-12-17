@@ -1,1 +1,27 @@
 /* You can add global styles to this file, and also import other style files */
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	background: var(--bg);
+	touch-action: manipulation;
+}
+
+:root {
+	--bg: #0a0a0b;
+	--tile: #161618;
+	--accent: #e10600;
+	--radius: 18px;
+	--gap: 15px;
+	--ink: #e9e9ec;
+	--muted: #7d7d84;
+	color-scheme: dark;
+}
+:root[data-theme="light"] {
+	--bg: #f4f4f5;
+	--tile: #ffffff;
+	--ink: #141416;
+}

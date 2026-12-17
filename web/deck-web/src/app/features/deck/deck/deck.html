@@ -1,0 +1,10 @@
+<div class="deck">
+@for (tile of tiles; track $index) {
+@if (tile) {
+<button (click)="press(tile)"><i [class]="'ti ' + tile.icon"></i></button>
+} @else {
+<div class="empty"></div>
+}
+}
+<button class="settings" routerLink="/settings"><i class="ti ti-settings"></i></button>
+</div>
