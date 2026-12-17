@@ -20,3 +20,8 @@ body {
 	--muted: #7d7d84;
 	color-scheme: dark;
 }
+:root[data-theme="light"] {
+	--bg: #f4f4f5;
+	--tile: #ffffff;
+	--ink: #141416;
+}

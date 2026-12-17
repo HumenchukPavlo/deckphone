@@ -1,6 +1,6 @@
 button {
 	container-type: size;
-		background: var(--tile);
+	background: var(--tile);
 	color: var(--ink);
 	border: 0;
 	border-radius: var(--radius);
@@ -27,6 +27,10 @@ button:active {
 	height: 100dvh;
 }
 
+.settings {
+	grid-column: -2 / -1;
+	grid-row: -2 / -1;
+}
 .tile {
 	background: var(--tile);
 	color: var(--ink);
@@ -47,4 +51,8 @@ button:active {
 
 .tile.wide {
 	grid-column: span 2;
+}
+.empty {
+	border-radius: var(--radius);
+	border: 2px dashed var(--tile);
 }
