@@ -1,12 +1,17 @@
 button {
-	font-size: 14px;
-	background: var(--title);
+	container-type: size;
+		background: var(--tile);
 	color: var(--ink);
 	border: 0;
 	border-radius: var(--radius);
 	outline: none;
 	-webkit-tap-highlight-color: transparent;
 	user-select: none;
+	appearance: none;
+	}
+	
+	button .ti {
+		font-size: 35cqmin;
 }
 
 button:active {

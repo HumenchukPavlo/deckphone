@@ -12,10 +12,11 @@ body {
 
 :root {
 	--bg: #0a0a0b;
-	--title: #161618;
+	--tile: #161618;
 	--accent: #e10600;
-	--radius: 8px;
-	--gap: 6px;
+	--radius: 18px;
+	--gap: 15px;
 	--ink: #e9e9ec;
 	--muted: #7d7d84;
+	color-scheme: dark;
 }
