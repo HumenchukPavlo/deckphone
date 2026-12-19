@@ -40,7 +40,7 @@ export class Deck {
 			case 'down': this.down(); break;
 			case 'mute': this.mute(); break;
 			case 'up': this.up(); break;
-			case 'ds_mute': this.ds_mute(); break;
+			case 'ds_mute': this.dsMute(); break;
 		}
 	}
 	up() {
@@ -62,7 +62,7 @@ export class Deck {
 		})
 	}
 
-	ds_mute() {
+	dsMute() {
 		this.discord.mute().subscribe({
 			next: x => this.isMicMuted.set(x.muted),
 			error: () => this.status.set('error'),
