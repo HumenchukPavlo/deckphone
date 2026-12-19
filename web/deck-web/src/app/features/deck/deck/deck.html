@@ -1,7 +1,7 @@
 <div class="deck">
 @for (tile of tiles; track $index) {
 @if (tile) {
-<button (click)="press(tile)"><i [class]="'ti ' + tile.icon"></i></button>
+<button (click)="press(tile)" [class.on]="isOn(tile)"><i [class]="iconFor(tile)"></i></button>
 } @else {
 <div class="empty"></div>
 }

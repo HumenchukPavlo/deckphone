@@ -45,8 +45,9 @@ button:active {
 	color: #fff;
 }
 
-.tile.on {
-	color: var(--accent);
+button.on {
+	background: var(--accent);
+	color: #fff;
 }
 
 .tile.wide {

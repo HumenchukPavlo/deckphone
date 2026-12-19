@@ -7,11 +7,12 @@ var app = builder.Build();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-app.MapGet("/api/ping", () => new { machine = Environment.MachineName, time = DateTime.Now });
+var isDiscordMuted = false;
+
 app.MapPost("/api/volume/up", () =>
 {
 	Keys.Press(Keys.VK_VOLUME_UP);
-	return Results.NoContent();
+	return Results.Ok();
 });
 app.MapPost("/api/volume/down", () =>
 {
@@ -24,6 +25,15 @@ app.MapPost("/api/volume/mute", () =>
 	return Results.Ok();
 });
 
+app.MapGet("/api/discord/state", () => new { muted = isDiscordMuted });
+app.MapPost("/api/discord/mute", () =>
+{
+	Keys.Press(Keys.VK_DISCORD_MUTE);
+	isDiscordMuted = !isDiscordMuted;
+	return Results.Ok(new { muted = isDiscordMuted });
+});
+
+
 app.Run();
 
 static class Keys
@@ -31,6 +41,7 @@ static class Keys
 	public const byte VK_VOLUME_MUTE = 0xAD;
 	public const byte VK_VOLUME_DOWN = 0xAE;
 	public const byte VK_VOLUME_UP = 0xAF;
+	public const byte VK_DISCORD_MUTE = 0x7C; // F13
 	const uint KEYEVENTF_KEYUP = 0x0002;
 
 	[DllImport("user32.dll")]
