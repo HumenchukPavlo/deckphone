@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Volume } from '../../../api/volume';
 import { Discord } from '../../../api/discord';
 
-type TileAction = 'down' | 'mute' | 'up' | 'ds_mute';
+type TileAction = 'down' | 'mute' | 'up' | 'dsMute' | 'dsDisconnect';
 
 interface Tile {
 	icon: string;
@@ -21,8 +21,9 @@ export class Deck {
 	private readonly volume = inject(Volume);
 	private readonly discord = inject(Discord);
 	readonly tiles: (Tile | null)[] = [
-		...Array(13).fill(null),
-		{ icon: "ti ti-microphone-off", action: 'ds_mute' },
+		...Array(12).fill(null),
+		{ icon: "ti ti-phone-end", action: 'dsDisconnect' },
+		{ icon: "ti ti-microphone-off", action: 'dsMute' },
 		{ icon: "ti ti-volume-2", action: 'down' },
 		{ icon: "ti ti-volume", action: 'up' },
 		{ icon: "ti ti-volume-3", action: 'mute' },
@@ -40,7 +41,8 @@ export class Deck {
 			case 'down': this.down(); break;
 			case 'mute': this.mute(); break;
 			case 'up': this.up(); break;
-			case 'ds_mute': this.dsMute(); break;
+			case 'dsMute': this.dsMute(); break;
+			case 'dsDisconnect': this.dsDisconnect(); break;
 		}
 	}
 	up() {
@@ -69,13 +71,20 @@ export class Deck {
 		})
 	}
 
+	dsDisconnect() {
+		this.discord.disconnect().subscribe({
+			next: () => this.status.set('ok'),
+			error: () => this.status.set('error'),
+		})
+	}
+
 	iconFor(tile: Tile) {
-		if (tile.action === "ds_mute") {
+		if (tile.action === "dsMute") {
 			return this.isMicMuted() ? "ti ti-microphone-off" : "ti ti-microphone";
 		}
 		return tile.icon;
 	}
 	isOn(tile: Tile) {
-		return tile.action === "ds_mute" && this.isMicMuted();
+		return tile.action === "dsMute" && this.isMicMuted();
 	}
 }
