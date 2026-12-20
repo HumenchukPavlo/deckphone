@@ -33,6 +33,12 @@ app.MapPost("/api/discord/mute", () =>
 	return Results.Ok(new { muted = isDiscordMuted });
 });
 
+app.MapPost("/api/discord/disconnect", () =>
+{
+	Keys.Press(Keys.VK_DISCORD_DISCONNECT);
+	return Results.Ok();
+});
+
 
 app.Run();
 
@@ -42,6 +48,7 @@ static class Keys
 	public const byte VK_VOLUME_DOWN = 0xAE;
 	public const byte VK_VOLUME_UP = 0xAF;
 	public const byte VK_DISCORD_MUTE = 0x7C; // F13
+	public const byte VK_DISCORD_DISCONNECT = 0x7D; // F14
 	const uint KEYEVENTF_KEYUP = 0x0002;
 
 	[DllImport("user32.dll")]

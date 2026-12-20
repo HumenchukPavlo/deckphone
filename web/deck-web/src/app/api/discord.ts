@@ -14,5 +14,9 @@ export class Discord {
 		const url = "/api/discord/mute";
 		return this.http.post<{ muted: boolean }>(url, null);
 	}
+	disconnect() {
+		const url = "/api/discord/disconnect";
+		return this.http.post<void>(url, null);
+	}
 
 }
