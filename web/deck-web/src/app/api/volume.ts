@@ -4,19 +4,15 @@ import { inject, Service } from '@angular/core';
 @Service()
 export class Volume {
 
-	apiUrl: string = '';
   	private readonly http = inject(HttpClient);
 
 	up(){
-		const url = `${this.apiUrl}/api/volume/up`;
-		return this.http.post<void>(url,null);
+		this.http.post<void>('/api/volume/up', null).subscribe();
 	}
 	mute(){
-		const url =`${this.apiUrl}/api/volume/mute`;
-		return this.http.post<void>(url,null);
+		this.http.post<void>('/api/volume/mute', null).subscribe();
 	}
 	down(){
-		const url = `${this.apiUrl}/api/volume/down`;
-		return this.http.post<void>(url,null)
+		this.http.post<void>('/api/volume/down', null).subscribe();
 	}
 }
