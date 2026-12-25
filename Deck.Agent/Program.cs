@@ -54,6 +54,19 @@ app.MapPost("/api/pip/toggle", () =>
 	return Results.Ok(new { on });
 });
 
+app.MapGet("/api/pin", () => new { on = WindowPin.IsActivePinned() });
+app.MapPost("/api/pin/toggle", () =>
+{
+	if (!WindowPin.Toggle())
+	{
+		return Results.NotFound();
+	}
+	else
+	{
+		return Results.Ok(new { on = WindowPin.IsActivePinned() });
+	}
+});
+
 app.Run();
 
 static class Keys
