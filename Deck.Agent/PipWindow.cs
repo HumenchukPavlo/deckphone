@@ -29,8 +29,13 @@ static class PipWindow
 			if (window == IntPtr.Zero) return IntPtr.Zero;    // no more windows, PiP not found
 
 			bool isReal = IsWindowVisible(window) && GetWindowTextLength(window) > 0;
-			if (isReal && Has(window, WS_EX_TOPMOST)) return window;    // this is the PiP window
+			if (isReal && IsTopmost(window) && !WindowPin.IsPinned(window)) return window;    // this is the PiP window
 		}
+	}
+
+	public static bool IsTopmost(IntPtr window)
+	{
+		return Has(window, WS_EX_TOPMOST);
 	}
 
 	static bool Has(IntPtr window, int flag)
