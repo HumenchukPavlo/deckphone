@@ -1,22 +1,22 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 
 @Service()
 export class Discord {
 
 	private readonly http = inject(HttpClient);
+	readonly muted = signal(false);
 
-	state() {
-		const url = "/api/discord/state";
-		return this.http.get<{ muted: boolean }>(url);
+	constructor() {
+		this.http.get<{ muted: boolean }>('/api/discord/state').subscribe(x => this.muted.set(x.muted));
 	}
-	mute() {
-		const url = "/api/discord/mute";
-		return this.http.post<{ muted: boolean }>(url, null);
+
+	toggleMic() {
+		this.http.post<{ muted: boolean }>('/api/discord/mute', null).subscribe(x => this.muted.set(x.muted));
 	}
+
 	disconnect() {
-		const url = "/api/discord/disconnect";
-		return this.http.post<void>(url, null);
+		this.http.post<void>('/api/discord/disconnect', null).subscribe();
 	}
 
 }
