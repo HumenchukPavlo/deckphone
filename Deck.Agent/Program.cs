@@ -40,7 +40,7 @@ app.MapPost("/api/discord/disconnect", () =>
 	return Results.Ok();
 });
 
-app.MapGet("/api/pip", () => new { found = PipWindow.Find() != IntPtr.Zero });
+app.MapGet("/api/pip", () => new { found = PipWindow.Find() != IntPtr.Zero, on = PipWindow.IsOn() });
 app.MapPost("/api/pip/toggle", () =>
 {
 	IntPtr pip = PipWindow.Find();
