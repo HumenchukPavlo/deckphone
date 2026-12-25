@@ -41,6 +41,18 @@ app.MapPost("/api/discord/disconnect", () =>
 });
 
 app.MapGet("/api/pip", () => new { found = PipWindow.Find() != IntPtr.Zero });
+app.MapPost("/api/pip/toggle", () =>
+{
+	IntPtr pip = PipWindow.Find();
+	if (pip == IntPtr.Zero)
+	{
+		return Results.NotFound();
+	}
+
+	bool on = !PipWindow.IsOn();
+	PipWindow.Switch(pip, on);
+	return Results.Ok(new { on });
+});
 
 app.Run();
 
