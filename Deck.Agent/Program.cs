@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls("http://0.0.0.0:5050");
@@ -39,6 +40,7 @@ app.MapPost("/api/discord/disconnect", () =>
 	return Results.Ok();
 });
 
+app.MapGet("/api/pip", () => new { found = PipWindow.Find() != IntPtr.Zero });
 
 app.Run();
 
