@@ -2,6 +2,7 @@ import { Component, inject, Signal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Volume } from '../../../api/volume';
 import { Discord } from '../../../api/discord';
+import { Pip } from '../../../api/pip';
 
 interface Tile {
 	icon: string;
@@ -19,9 +20,11 @@ interface Tile {
 export class Deck {
 	private readonly volume = inject(Volume);
 	private readonly discord = inject(Discord);
+	private readonly pip = inject(Pip);
 
 	protected readonly tiles: (Tile | null)[] = [
-		...Array(12).fill(null),
+		...Array(11).fill(null),
+		{ icon: 'ti-picture-in-picture', press: () => this.pip.toggle(), isOn: this.pip.on },
 		{ icon: "ti-phone-end", press: () => this.discord.disconnect() },
 		{ icon: "ti-microphone", iconOn: "ti-microphone-off", press: () => this.discord.toggleMic(), isOn: this.discord.muted },
 		{ icon: "ti-volume-2", press: () => this.volume.down() },
