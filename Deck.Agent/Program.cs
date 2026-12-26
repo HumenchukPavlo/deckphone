@@ -9,7 +9,7 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 
 var isDiscordMuted = false;
-var isLsOn = false;
+var isScalingOn = false;
 
 app.MapPost("/api/volume/up", () =>
 {
@@ -67,12 +67,12 @@ app.MapPost("/api/pin/toggle", () =>
 		return Results.Ok(new { on = WindowPin.IsActivePinned() });
 	}
 });
-app.MapGet("/api/ls/state", () => new { state = isLsOn });
-app.Map("/api/ls/toggle", () =>
+app.MapGet("/api/scaling", () => new { on = isScalingOn });
+app.MapPost("/api/scaling/toggle", () =>
 {
-	Keys.Press(Keys.VK_LS_TOGGLE);
-	isLsOn = !isLsOn;
-	return Results.Ok(new { state = isLsOn });
+	Keys.Press(Keys.VK_SCALING_TOGGLE);
+	isScalingOn = !isScalingOn;
+	return Results.Ok(new { on = isScalingOn });
 });
 
 app.Run();
@@ -84,7 +84,7 @@ static class Keys
 	public const byte VK_VOLUME_UP = 0xAF;
 	public const byte VK_DISCORD_MUTE = 0x7C; // F13
 	public const byte VK_DISCORD_DISCONNECT = 0x7D; // F14
-	public const byte VK_LS_TOGGLE = 0x7E; // F15 LossLess scaling toggle
+	public const byte VK_SCALING_TOGGLE = 0x7E; // F15 LossLess scaling toggle
 	const uint KEYEVENTF_KEYUP = 0x0002;
 
 	[DllImport("user32.dll")]
