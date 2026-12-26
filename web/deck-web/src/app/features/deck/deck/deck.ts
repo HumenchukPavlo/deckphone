@@ -4,6 +4,7 @@ import { Volume } from '../../../api/volume';
 import { Discord } from '../../../api/discord';
 import { Pip } from '../../../api/pip';
 import { Pin } from '../../../api/pin';
+import { ScalingApp } from '../../../api/scaling-app';
 
 interface Tile {
 	icon: string;
@@ -23,9 +24,11 @@ export class Deck {
 	private readonly discord = inject(Discord);
 	private readonly pip = inject(Pip);
 	private readonly pin = inject(Pin);
+	private readonly ls = inject(ScalingApp);
 
 	protected readonly tiles: (Tile | null)[] = [
-		...Array(10).fill(null),
+		...Array(9).fill(null),
+		{ icon: 'ti-hexagon-letter-s', press: () => this.ls.toggle(), isOn: this.ls.state },
 		{ icon: 'ti-pin', press: () => this.pin.toggle(), isOn: this.pin.on },
 		{ icon: 'ti-picture-in-picture', press: () => this.pip.toggle(), isOn: this.pip.on },
 		{ icon: "ti-phone-end", press: () => this.discord.disconnect() },
